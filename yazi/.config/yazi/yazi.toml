@@ -1,0 +1,15 @@
+[plugin]
+prepend_previewers = [
+  { mime = "audio/*", run = "exifaudio" }
+]
+
+[opener]
+play = [
+	{ run = 'mpv --force-window "$@"', orphan = true, desc = "mpv (GUI)" },
+	#{ run = 'mpv --no-window "$@"', orphan = true, desc = "mpv (Audio only)" },
+]
+
+[open]
+prepend_rules = [
+	{ mime = "audio/", use = ["play", "reveal"] },
+]
