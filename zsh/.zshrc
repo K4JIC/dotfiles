@@ -23,6 +23,7 @@ setopt auto_pushd
 # setopt transient_rprompt
 
 export MAIL='tozaki@student.42tokyo.jp'
+[ -f "$HOME/.zsh_seecrets" ] && source "$HOME/.zsh_secrets"
 
 # alias
 alias ls='ls -F'
@@ -92,9 +93,36 @@ ide() {
     fi
 }
 
+alias mstest="bash /home/tozaki/42_minishell_tester/tester.sh"
+alias minishell="/home/tozaki/cursus/milestone3/42minisharing/minishell"
+alias minishell_debug="/home/tozaki/cursus/milestone3/42minisharing/minishell_debug"
+
+# for minishell test
+mdbg() {
+	CURRENT_PANE=$TMUX_PANE
+	tmux split-window -h
+    tmux send-keys "clear" C-m
+    tmux send-keys "minishell_debug" C-m
+	tmux send-keys -t $CURRENT_PANE "clear" C-m
+	tmux send-keys -t $CURRENT_PANE "bash" C-m
+    tmux set-window-option synchronize-panes on
+}
+
 # plugin
 if command -v starship &> /dev/null; then
 	eval "$(starship init zsh)"
 else
 	echo "starship is not installed."
 fi
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+alias ins="uv pip install ./alphablo; uv pip install ./game"
+alias start="start_blocksduo alphablo alphablo 1 view"
+
+# Added by Antigravity CLI installer
+export PATH="/home/tozaki/.local/bin:$PATH"
+
+export EDITOR="nvim"
